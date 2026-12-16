@@ -462,7 +462,10 @@ const dxOf = (id) => SPREAD_DX[id] * state.e;
 const subEls = {};
 svg.querySelectorAll("[data-sub]").forEach((g) => (subEls[g.dataset.sub] = subEls[g.dataset.sub] || []).push(g));
 
+let bladesDrawn = false;
 function drawBlades(dt) {
+  if (!dt && bladesDrawn) return;   // nothing is turning: leave the blade paths alone
+  bladesDrawn = true;
   const hubDepth = depthOf([60, 0, Z0], P);
   STAGES.forEach((st) => {
     st.ang += state.spin * st.speed * dt;
@@ -516,7 +519,11 @@ const shellEl = svg.querySelector("[data-shell]");
 const prog = { rivets: 0, panels: 0 };
 let skinDirty = true;
 
+let skinSig = "";
 function drawSkin() {
+  const sig = prog.rivets.toFixed(4) + "|" + prog.panels.toFixed(4) + "|" + state.e.toFixed(4);
+  if (sig === skinSig) return;     // settled: 239 rivets and the panels need no rewrite
+  skinSig = sig;
   panels.forEach((p) => {
     p.rivets.forEach((r) => {
       const t = Math.max(0, Math.min(1, (prog.rivets - r.delay) / 0.45)), e = t * t;
@@ -533,7 +540,11 @@ function drawSkin() {
   shellEl.style.display = state.e > 0.995 ? "none" : "";
 }
 
+let modSig = "";
 function drawModules() {
+  const sig = state.e.toFixed(4) + "|" + MODS.map((m) => openAmount[m.id].toFixed(4)).join(",");
+  if (sig === modSig) return;
+  modSig = sig;
   MODS.forEach((m) => modEl[m.id].setAttribute("transform", translateAlong(P, [dxOf(m.id), 0, 0])));
   Object.keys(SUBINFO).forEach((id) => {
     const s = SUBINFO[id], t = translateAlong(P, [s.off * openAmount[s.mod], 0, 0]);
@@ -541,10 +552,17 @@ function drawModules() {
   });
 }
 
+let heatSig = "";
 function drawHeat(time) {
-  const flicker = 0.88 + 0.12 * Math.sin(time * 13) * Math.sin(time * 7.3);
-  glow.style.opacity = (state.glow * flicker).toFixed(3);
-  plume.style.opacity = (Math.max(0, state.glow - 0.25) * 1.25 * (0.9 + 0.1 * Math.sin(time * 17))).toFixed(3);
+  // held steady while the zoomed-in tour is frozen: the flicker repaints two big gradients every frame
+  const flicker = state.frozen ? 1 : 0.88 + 0.12 * Math.sin(time * 13) * Math.sin(time * 7.3);
+  const wobble = state.frozen ? 1 : 0.9 + 0.1 * Math.sin(time * 17);
+  const g = (state.glow * flicker).toFixed(3), p = (Math.max(0, state.glow - 0.25) * 1.25 * wobble).toFixed(3);
+  const sig = g + "|" + p;
+  if (sig === heatSig) return;
+  heatSig = sig;
+  glow.style.opacity = g;
+  plume.style.opacity = p;
 }
 
 // ---- steps and controls ----
@@ -672,6 +690,17 @@ window.TF = {
     if (tipOn && state.sel) showTip(infoFor(state.sel, state.subSel));
   },
   spinUp(amount) { state.spinTarget = amount; },
+  // ---- scroll-driven fly-through (propulsion-fly.js) ----
+  setStep(n) { if (state.step !== n) setStep(n); },
+  // stop the blades turning (and stop redrawing them) while a zoomed-in view is on screen
+  freeze(on) { state.frozen = !!on; },
+  get step() { return state.step; },
+  focus(mod, subId) { select(mod, subId); hideTip(); },
+  info(mod, subId) { return infoFor(mod, subId); },
+  // screen position (viewBox units) of a sub-component once its module is split and opened
+  subPoint(id) { const s = SUBINFO[id]; return iso([s.x + SPREAD_DX[s.mod] + s.off, 0, Z0], P); },
+  // screen position of a point on the engine: s along the axis, r out from it, a around it
+  project(s, r, a) { return iso(pointAt(s, r, a || 0), P); },
 };
 
 let last = 0, frame = 0, visible = true;
@@ -697,7 +726,7 @@ function tick(now) {
   state.glow += (state.glowTarget - state.glow) * k2;
   drawSkin();
   drawModules();
-  drawBlades(calm ? 0 : dt);
+  drawBlades(calm || state.frozen ? 0 : dt);
   drawHeat(state.clock);
   frame = visible ? requestAnimationFrame(tick) : 0;
 }

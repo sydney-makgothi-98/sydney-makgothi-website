@@ -6,7 +6,7 @@
     <title>Propulsion | Gopolang Makgothi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Archivo+Narrow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0a0807;
@@ -212,8 +212,10 @@
             .flip-in, .bar-row .fill { transition: none; }
         }
     </style>
+    <link rel="stylesheet" href="propulsion-manual-design.css">
+    <script src="propulsion-manual.js"></script>
 </head>
-<body>
+<body class="manual-d">
     <div class="progress" id="progress"></div>
     <div class="topbar">
         <a href="portfolio.html#expertise-wheel" class="back">← Back to Portfolio</a>
@@ -229,11 +231,15 @@
 
     <!-- ================= HERO / MISSION SELECT ================= -->
     <header class="hero" id="top">
-        <div class="wrap">
+        <!-- scroll-linked fly-through: the pin holds the engine, the intro and the description plate -->
+        <div class="fly" id="fly">
+            <div class="fly-pin" id="fly-pin">
+                <div class="wrap fly-intro" id="fly-intro">
             <span class="eyebrow">Propulsion · GE CF34-8 turbofan · CRJ-700</span>
             <h1>Ride one parcel of <em>air.</em></h1>
             <p class="lede">Follow a single parcel of air through the engine that powers the Bombardier CRJ-700, from a full-throttle takeoff to cruise at 36,000 ft. The numbers come from my senior-year propulsion report, and you can break them yourself at the end.</p>
-            <div class="hero-fig">
+                </div>
+            <div class="hero-fig fly-fig" id="fly-fig">
 <!--TF-START-->
 <div class="tf iso" data-theme="dark">
   <style>
@@ -406,7 +412,19 @@
 </div>
 <script defer src="./Syd%20Website%20Assets/Propulsion%20Page/turbofan.js"></script>
 <!--TF-END-->
+                </div>
+                <svg class="fly-leader" id="fly-leader" aria-hidden="true"><line id="fly-line" x1="0" y1="0" x2="0" y2="0"/><circle id="fly-ring" r="14"/><circle id="fly-dot" r="3"/></svg>
+                <aside class="fly-card" id="fly-card" aria-live="polite" aria-label="About the highlighted engine part">
+                    <div class="fc-top"><span class="fc-count" id="fc-count">01 / 01</span><span class="fc-label" id="fc-label"></span></div>
+                    <h3 class="fc-title" id="fc-title"></h3>
+                    <p class="fc-desc" id="fc-desc"></p>
+                    <div class="fc-data" id="fc-data"></div>
+                    <div class="fc-bar" aria-hidden="true"><i id="fc-bar"></i></div>
+                </aside>
+                <div class="scrollcue" id="fly-cue">SCROLL TO TAKE IT APART</div>
             </div>
+        </div>
+        <div class="wrap fly-after">
             <div class="missions">
                 <button class="mission" data-mission="sl" style="--glow: #ff6a2b">
                     <span class="tag">MISSION 01</span>
@@ -424,7 +442,6 @@
                 </button>
             </div>
         </div>
-        <div class="scrollcue">SCROLL TO FLY</div>
     </header>
 
     <!-- ================= BRIEFING ================= -->
@@ -1081,5 +1098,6 @@
         new IntersectionObserver(e => { if (e[0].isIntersecting) award('deb'); }, { threshold: 0.6 }).observe($('verdict'));
     })();
     </script>
+    <script defer src="propulsion-fly.js"></script>
 </body>
 </html>

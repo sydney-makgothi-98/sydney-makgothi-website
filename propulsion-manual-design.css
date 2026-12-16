@@ -1,0 +1,207 @@
+/* =====================================================================
+   PROPULSION / ENGINE DESIGN (propulsion.html) — service-manual look
+   Same language as propulsion-manual.css (charcoal steel, safety yellow,
+   stencil headings, riveted data plates, a hazard stripe on the top bar)
+   mapped onto this page's own components. Scoped to body.manual-d because
+   this page reuses class names (.stage, .panel, .stat, .hint) that mean
+   something else on the teardown pages.
+   Loaded AFTER the page's inline <style>, so it wins on equal specificity.
+   ===================================================================== */
+
+html:root {
+    --bg: #202326; --bg-2: #2a2e32; --panel: rgba(255, 255, 255, 0.04); --line: rgba(255, 255, 255, 0.16);
+    --text: #e8e6dd; --muted: #b2b7bc; --faint: #858b91;
+    --cold: #8fc1e3; --warm: #ffc400; --ember: #ffc400; --ok: #9be37a;
+    --display: 'Saira Stencil One', 'Impact', 'Arial Narrow', sans-serif;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --radius: 0px;
+    --md-deep: #16181a; --md-steel: #5b636a; --md-yellow: #ffc400;
+    --md-hazard: repeating-linear-gradient(-45deg, #ffc400 0 14px, #16181a 14px 28px);
+    --md-rv: radial-gradient(circle, #8d949a 0 2.6px, #3b4045 3px, transparent 3.6px);
+}
+
+body.manual-d {
+    background-color: var(--bg);
+    background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 5px);
+    font-family: 'Archivo Narrow', 'Arial Narrow', 'Helvetica Neue', sans-serif; font-size: 1.08rem; line-height: 1.6; counter-reset: secn;
+}
+body.manual-d ::selection { background: var(--md-yellow); color: #111; }
+body.manual-d :focus-visible { outline: 2px solid var(--md-yellow); }
+body.manual-d h1, body.manual-d h2, body.manual-d h3 { font-weight: 400; text-transform: uppercase; letter-spacing: 0.015em; line-height: 1.08; }
+body.manual-d h1 { font-size: clamp(2.2rem, 5.6vw, 4.5rem); max-width: 16ch; }
+body.manual-d h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); }
+body.manual-d em { background: none; -webkit-text-fill-color: var(--md-yellow); color: var(--md-yellow); font-style: normal; }
+body.manual-d .lede { color: var(--muted); font-size: 1.14rem; }
+body.manual-d section[id] { counter-increment: secn; }
+body.manual-d .eyebrow {
+    display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #111; background: var(--md-yellow); padding: 0.2rem 0.75rem;
+}
+body.manual-d section.block .eyebrow::before { content: 'STEP 3.' counter(secn) ' \00B7  '; font-weight: 600; }
+
+/* ---------------------------------------------------------------- top bar, progress, rail */
+body.manual-d .topbar { background: var(--md-deep); padding-bottom: 20px; }
+body.manual-d .topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--md-hazard); }
+body.manual-d .back { font-size: 0.86rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); }
+body.manual-d .back:hover { color: var(--md-yellow); }
+body.manual-d .logpill { border: 0; border-radius: 0; background: var(--md-yellow); color: #111; font-weight: 500; }
+body.manual-d .logpill b { color: #111; }
+body.manual-d .progress { height: 4px; background: var(--md-yellow); top: 0; }
+body.manual-d .rail a { border-radius: 0; border: 2px solid var(--faint); }
+body.manual-d .rail a.on { background: var(--md-yellow); border-color: var(--md-yellow); box-shadow: none; transform: none; }
+body.manual-d .rail a span { border-radius: 0; background: var(--md-deep); border: 1px solid var(--md-steel); color: var(--md-yellow); padding: 2px 8px; }
+body.manual-d .toast { border-radius: 0; border: 2px solid var(--md-yellow); background: var(--md-deep); }
+body.manual-d .toast b { color: var(--md-yellow); }
+
+/* ---------------------------------------------------------------- hero + mission cards */
+body.manual-d .hero { background: none; padding-top: 112px; }
+body.manual-d .mission {
+    position: relative; border-radius: 0; background: rgba(22, 24, 26, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none;
+    border: 2px solid var(--md-steel); padding-left: 30px;
+}
+body.manual-d .mission::before { inset: 0 auto 0 0; width: 8px; background: var(--md-yellow); opacity: 1; }
+body.manual-d .mission:hover { transform: translateY(-4px); border-color: var(--md-yellow); box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
+body.manual-d .mission:hover::before { opacity: 1; }
+body.manual-d .mission h3 { font-size: 1.25rem; }
+body.manual-d .mission .tag { color: var(--md-yellow); }
+body.manual-d .mission .big { color: var(--text); }
+body.manual-d .mission .go { color: var(--md-yellow); }
+body.manual-d .scrollcue { color: var(--muted); }
+
+/* ---------------------------------------------------------------- briefing */
+body.manual-d section.block { border-top: 2px solid var(--md-steel); }
+body.manual-d .stat { border-top: 4px solid var(--md-yellow); padding-top: 12px; }
+body.manual-d .stat b { color: var(--md-yellow); font-weight: 400; }
+body.manual-d .stat span { color: var(--muted); }
+body.manual-d .face { border: 2px solid var(--md-steel); border-radius: 0; }
+body.manual-d .face.front { background: var(--bg-2); }
+body.manual-d .face.back { background: var(--bg-2); border-color: var(--md-yellow); }
+body.manual-d .face .k, body.manual-d .face dt { color: var(--md-yellow); }
+body.manual-d .face h3 { font-size: 1.1rem; }
+body.manual-d .rules summary { color: var(--md-yellow); }
+body.manual-d .chips span { border-radius: 0; border: 1px solid var(--md-steel); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; }
+
+/* ---------------------------------------------------------------- the scroll-driven flight */
+body.manual-d .stage { background: radial-gradient(120% 90% at 50% 0%, #30353a, #1a1c1f); border-top: 3px solid var(--md-steel); border-bottom: 3px solid var(--md-steel); }
+body.manual-d .stage-head .chap { color: var(--text); }
+body.manual-d .tabs { border: 2px solid var(--md-steel); border-radius: 0; background: var(--md-deep); padding: 0; gap: 0; }
+body.manual-d .tabs button { border-radius: 0; font-weight: 600; color: var(--text); padding: 8px 16px; }
+body.manual-d .tabs button + button { border-left: 2px solid var(--md-steel); }
+body.manual-d .tabs button[aria-pressed="true"] { background: var(--md-yellow); color: #111; }
+body.manual-d .viz { border: 2px solid var(--md-steel); border-radius: 0; background: #16181a; }
+body.manual-d .viz .vlabel { color: var(--md-yellow); }
+body.manual-d .caption { border-radius: 0; background: rgba(22, 24, 26, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid var(--md-steel); border-left: 5px solid var(--md-yellow); }
+body.manual-d .caption code { color: var(--md-yellow); }
+body.manual-d .gauge { border: 2px solid var(--md-steel); border-radius: 0; background: rgba(22, 24, 26, 0.9); }
+body.manual-d .gauge i, body.manual-d .gauge i::after { border-radius: 0; }
+body.manual-d .stepper button {
+    border: 2px solid var(--md-steel); border-radius: 0; background: var(--bg-2); color: var(--text);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+body.manual-d .stepper button:hover { border-color: var(--md-yellow); background: var(--md-yellow); color: #111; }
+
+/* ---------------------------------------------------------------- console: riveted data plates */
+body.manual-d .panel {
+    background-color: var(--bg-2); background-image: var(--md-rv), var(--md-rv), var(--md-rv), var(--md-rv); background-size: 14px 14px; background-repeat: no-repeat;
+    background-position: 5px 5px, calc(100% - 5px) 5px, 5px calc(100% - 5px), calc(100% - 5px) calc(100% - 5px);
+    border: 2px solid var(--md-steel); border-radius: 0; padding: 28px 26px;
+}
+body.manual-d .presets button, body.manual-d .metric-tabs button {
+    border: 2px solid var(--md-steel); border-radius: 0; background: var(--bg-2); color: var(--text); font-weight: 600;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+body.manual-d .presets button:hover { border-color: var(--md-yellow); background: var(--md-yellow); color: #111; }
+body.manual-d .metric-tabs button[aria-pressed="true"] { background: var(--md-yellow); border-color: var(--md-yellow); color: #111; }
+body.manual-d .ctl label { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; }
+body.manual-d .ctl output { color: var(--md-yellow); }
+body.manual-d input[type=range] { height: 4px; border-radius: 0; background: var(--md-steel); }
+body.manual-d input[type=range]::-webkit-slider-thumb { width: 14px; height: 20px; border-radius: 0; background: var(--md-yellow); border: 2px solid #111; box-shadow: none; }
+body.manual-d input[type=range]::-moz-range-thumb { width: 10px; height: 16px; border-radius: 0; background: var(--md-yellow); border: 2px solid #111; }
+body.manual-d .kv div { border: 1px solid var(--md-steel); border-radius: 0; background: rgba(22, 24, 26, 0.5); }
+body.manual-d .kv b { color: var(--md-yellow); }
+body.manual-d .tsbox { border: 2px solid var(--md-steel); border-radius: 0; background: #16181a; }
+body.manual-d .challenge { border: 2px dashed var(--md-yellow); border-radius: 0; }
+body.manual-d .challenge b { color: var(--md-yellow); }
+body.manual-d .challenge.won { border-color: var(--ok); }
+body.manual-d .meter, body.manual-d .meter s { border-radius: 0; }
+body.manual-d .meter s { background: var(--md-yellow); }
+
+/* ---------------------------------------------------------------- debrief */
+body.manual-d .bar-row .track, body.manual-d .bar-row .fill { border-radius: 0; }
+body.manual-d .verdict { border-top: 1px solid var(--md-steel); }
+body.manual-d .verdict b { color: var(--md-yellow); }
+body.manual-d .lesson { border: 2px solid var(--md-steel); border-radius: 0; background: var(--bg-2); }
+body.manual-d .lesson button { text-transform: uppercase; letter-spacing: 0.05em; }
+body.manual-d .lesson button::after { color: var(--md-yellow); }
+body.manual-d .badge { border: 2px solid var(--md-steel); border-radius: 0; }
+body.manual-d .badge.got { border-color: var(--md-yellow); box-shadow: none; }
+body.manual-d .badge b { color: var(--md-yellow); }
+body.manual-d .cta {
+    border-radius: 0; border: 2px solid var(--md-yellow); background: var(--md-yellow); color: #111; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+body.manual-d .cta:hover { background: #fff; border-color: #fff; color: #111; }
+body.manual-d footer { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; border-top: 2px solid var(--md-steel); }
+
+/* =====================================================================
+   SCROLL-LINKED FLY-THROUGH OF THE ENGINE (propulsion-fly.js)
+   The hero is a tall track; the engine stays pinned while scroll takes it apart
+   and a camera moves onto each part, front to back.
+   ===================================================================== */
+body.manual-d .hero { display: block; overflow: visible; padding: 0; background: none; }
+body.manual-d .fly { position: relative; height: calc(100vh + var(--fly-n, 14) * 78vh); }
+body.manual-d .fly-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+body.manual-d .fly-intro { position: absolute; left: 0; right: 0; top: 112px; z-index: 4; pointer-events: none; transition: opacity 500ms ease, transform 500ms ease; }
+body.manual-d .fly.past .fly-intro { opacity: 0; transform: translateY(-26px); }
+body.manual-d .fly-intro .lede { max-width: 54ch; }
+
+body.manual-d .hero-fig.fly-fig { position: absolute; inset: 0; left: 0; width: 100%; margin: 0; transform: none; pointer-events: none; }
+body.manual-d .fly-fig .tf, body.manual-d .fly-fig .tf-stage { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; }
+body.manual-d .fly-fig .tf-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+body.manual-d .fly-fig .tf-bar, body.manual-d .fly-fig .tf-tip { display: none; }
+
+/* parts not being described step back; the one on screen stays lit */
+body.manual-d .tf.fly-dim .tf-sub { opacity: 0.2; transition: opacity 450ms ease; }
+body.manual-d .tf.fly-dim .tf-sub.tf-subsel { opacity: 1; filter: drop-shadow(0 0 9px rgba(255, 196, 0, 0.9)); }
+body.manual-d .tf.fly-skin .tf-panel { filter: drop-shadow(0 0 10px rgba(255, 196, 0, 0.85)); }
+body.manual-d .tf .tf-rivet.fly-hlrivet .tf-head { fill: #ffc400; stroke: #fff; stroke-width: 0.5; }
+
+/* the description plate */
+body.manual-d .fly-card {
+    position: absolute; right: clamp(56px, 5.6vw, 100px); top: 50%; width: min(430px, 31vw); z-index: 5; transform: translateY(-50%);
+    background-color: var(--bg-2); background-image: var(--md-rv), var(--md-rv), var(--md-rv), var(--md-rv); background-size: 14px 14px; background-repeat: no-repeat;
+    background-position: 6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px);
+    border: 2px solid var(--md-steel); padding: 28px 28px 20px; opacity: 0; transition: opacity 350ms ease; pointer-events: none;
+    box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.35);
+}
+body.manual-d .fly-card.on { opacity: 1; }
+body.manual-d .fc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; }
+body.manual-d .fc-count { background: var(--md-yellow); color: #111; font-weight: 600; padding: 0.15rem 0.6rem; }
+body.manual-d .fc-label { color: var(--muted); text-transform: uppercase; }
+body.manual-d .fc-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0.9rem 0 0.6rem; }
+body.manual-d .fc-desc { color: #cdd0d2; font-size: 1.04rem; line-height: 1.55; }
+body.manual-d .fc-data { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--md-yellow); margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed var(--md-steel); }
+body.manual-d .fc-bar { height: 4px; background: rgba(255, 255, 255, 0.1); margin-top: 1.1rem; }
+body.manual-d .fc-bar i { display: block; height: 100%; width: 0; background: var(--md-yellow); transition: width 500ms ease; }
+body.manual-d .fc-title, body.manual-d .fc-desc, body.manual-d .fc-data { transition: opacity 170ms ease, transform 240ms ease; }
+body.manual-d .fly-card.swap .fc-title, body.manual-d .fly-card.swap .fc-desc, body.manual-d .fly-card.swap .fc-data { opacity: 0; transform: translateX(16px); }
+
+/* leader line joining the part to the plate */
+body.manual-d .fly-leader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 400ms ease; }
+body.manual-d .fly-leader line { stroke: var(--md-yellow); stroke-width: 1.6; }
+body.manual-d .fly-leader circle { fill: none; stroke: var(--md-yellow); stroke-width: 1.8; }
+body.manual-d .fly-leader #fly-dot { fill: var(--md-yellow); stroke: none; }
+body.manual-d .fly.past .scrollcue { opacity: 0; transition: opacity 300ms ease; }
+body.manual-d .fly-pin .scrollcue { color: var(--muted); }
+
+body.manual-d .fly-after { padding: 72px 24px 100px; }
+
+@media (max-width: 900px) {
+    body.manual-d .fly-card { right: 12px; left: 12px; top: auto; bottom: 14px; width: auto; transform: none; padding: 20px 18px 14px; }
+    body.manual-d .fc-desc { font-size: 0.92rem; line-height: 1.45; }
+    body.manual-d .fc-title { margin-top: 0.6rem; }
+    body.manual-d .fly-intro { top: 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.manual-d .fc-title, body.manual-d .fc-desc, body.manual-d .fc-data, body.manual-d .fly-card { transition: none; }
+}
